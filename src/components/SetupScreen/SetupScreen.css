@@ -1,0 +1,1361 @@
+/* Modern Setup Container - Fully Responsive */
+.setup-container {
+  width: 100vw;
+  min-height: 100vh;
+  height: auto;
+  background: #f0f2f5;
+  display: flex;
+  flex-direction: column;
+  font-family:
+    -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", sans-serif;
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+
+/* Header Section */
+.setup-header {
+  background: white;
+  padding: 32px 48px;
+  border-bottom: 1px solid #e4e6eb;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+}
+
+.setup-header h1 {
+  color: #1c1e21;
+  font-size: 32px;
+  font-weight: 700;
+  margin: 0 0 32px 0;
+  text-align: center;
+  letter-spacing: -0.5px;
+}
+
+/* Progress Steps */
+.setup-steps {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 16px;
+  position: relative;
+  flex-wrap: wrap;
+}
+
+.step {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  position: relative;
+  z-index: 2;
+}
+
+.step::after {
+  content: "";
+  position: absolute;
+  top: 24px;
+  left: 50%;
+  width: 120px;
+  height: 2px;
+  background: #e4e6eb;
+  z-index: -1;
+}
+
+.step:last-child::after {
+  display: none;
+}
+
+.step.active::after {
+  background: linear-gradient(90deg, #1877f2, #e4e6eb);
+}
+
+.step-number {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: #e4e6eb;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 18px;
+  color: #65676b;
+  transition: all 0.3s ease;
+  border: 3px solid transparent;
+}
+
+.step.active .step-number {
+  background: #1877f2;
+  color: white;
+  border-color: #1877f2;
+  transform: scale(1.05);
+  box-shadow: 0 4px 12px rgba(24, 119, 242, 0.3);
+}
+
+.step-label {
+  font-size: 14px;
+  font-weight: 600;
+  color: #65676b;
+  transition: color 0.3s ease;
+  text-align: center;
+}
+
+.step.active .step-label {
+  color: #1877f2;
+}
+
+/* Content Area - Now Flexible and Scrollable */
+.setup-content {
+  flex: 1;
+  overflow: visible;
+  padding: 32px 0 60px 0; /* Added bottom padding to ensure content isn't cut off */
+  position: relative;
+  min-height: 400px;
+}
+
+.setup-content h3 {
+  color: #1c1e21;
+  font-size: 24px;
+  font-weight: 700;
+  margin: 0 0 24px 48px;
+  letter-spacing: -0.3px;
+}
+
+/* Navigation Buttons */
+.navigation-buttons {
+  display: flex;
+  gap: 12px;
+  margin: 0 48px 24px 48px;
+  flex-wrap: wrap;
+}
+
+.btn {
+  padding: 10px 20px;
+  border-radius: 8px;
+  font-weight: 600;
+  font-size: 15px;
+  transition: all 0.2s ease;
+  border: none;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.btn-outline-secondary {
+  background: white;
+  color: #050505;
+  border: 1px solid #ccd0d5;
+}
+
+.btn-outline-secondary:hover {
+  background: #f2f3f5;
+  border-color: #b0b3b8;
+}
+
+/* Horizontal Scroll Container - Responsive */
+.scroll-container {
+  position: relative;
+  padding: 0 48px;
+  height: auto;
+  min-height: 300px;
+  margin-bottom: 60px; /* Increased margin for expanded previews */
+}
+
+.scroll-wrapper {
+  display: flex;
+  gap: 20px;
+  overflow-x: auto;
+  overflow-y: visible; /* Changed to visible to allow cards to overflow vertically */
+  padding: 8px 0 32px 0;
+  height: auto;
+  min-height: 200px;
+  scroll-behavior: smooth;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* Custom Scrollbar */
+.scroll-wrapper::-webkit-scrollbar {
+  height: 8px;
+}
+
+.scroll-wrapper::-webkit-scrollbar-track {
+  background: #f0f2f5;
+  border-radius: 4px;
+}
+
+.scroll-wrapper::-webkit-scrollbar-thumb {
+  background: #ccd0d5;
+  border-radius: 4px;
+}
+
+.scroll-wrapper::-webkit-scrollbar-thumb:hover {
+  background: #b0b3b8;
+}
+
+/* Scroll Navigation Arrows */
+.scroll-nav {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 10;
+  background: white;
+  border: 1px solid #ccd0d5;
+  border-radius: 50%;
+  width: 48px;
+  height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.scroll-nav:hover {
+  background: #f2f3f5;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.scroll-nav.left {
+  left: 8px;
+}
+
+.scroll-nav.right {
+  right: 8px;
+}
+
+.scroll-nav i {
+  color: #050505;
+  font-size: 18px;
+}
+
+/* Store & Device Cards - Responsive */
+.store-card,
+.device-card {
+  min-width: 280px;
+  max-width: 280px;
+  background: white;
+  border-radius: 12px;
+  padding: 24px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  border: 2px solid transparent;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  position: relative;
+  flex-shrink: 0;
+}
+
+.store-card:hover,
+.device-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+}
+
+.store-card.selected,
+.device-card.selected {
+  border-color: #1877f2;
+  background: #f0f8ff;
+  box-shadow: 0 4px 16px rgba(24, 119, 242, 0.2);
+}
+
+.store-card.selected::before,
+.device-card.selected::before {
+  content: "✓";
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  width: 28px;
+  height: 28px;
+  background: #1877f2;
+  color: white;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  font-weight: bold;
+}
+
+.store-icon,
+.device-icon {
+  font-size: 56px;
+  color: #1877f2;
+  margin-bottom: 16px;
+}
+
+.store-card h4,
+.device-card h5 {
+  font-size: 18px;
+  font-weight: 700;
+  color: #1c1e21;
+  margin: 0 0 8px 0;
+  letter-spacing: -0.2px;
+}
+
+.store-code,
+.device-mac {
+  color: #65676b;
+  font-size: 13px;
+  margin-bottom: 16px;
+  font-weight: 500;
+  font-family: "SF Mono", "Monaco", "Consolas", monospace;
+  word-break: break-all;
+}
+
+.status-badge {
+  padding: 6px 16px;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-top: auto;
+}
+
+.status-badge.active {
+  background: #e7f3e7;
+  color: #2e7d32;
+}
+
+.status-badge.inactive {
+  background: #f2f3f5;
+  color: #65676b;
+}
+
+.device-info {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 16px;
+  width: 100%;
+}
+
+.device-type,
+.device-ip {
+  font-size: 13px;
+  color: #1c1e21;
+  padding: 8px 12px;
+  background: #f0f2f5;
+  border-radius: 6px;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  justify-content: center;
+  word-break: break-all;
+}
+
+.device-type i,
+.device-ip i {
+  color: #65676b;
+  font-size: 12px;
+  flex-shrink: 0;
+}
+
+/* Assignment Cards - Fully Responsive */
+.assignment-card {
+  min-width: 360px;
+  max-width: 360px;
+  background: white;
+  border-radius: 16px;
+  overflow: visible;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  border: 2px solid transparent;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+  position: relative;
+  margin-bottom: 20px; /* Add bottom margin for spacing */
+}
+
+.assignment-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.15);
+}
+
+.assignment-card.selected {
+  border-color: #1877f2;
+  box-shadow: 0 8px 24px rgba(24, 119, 242, 0.25);
+}
+
+.assignment-card.selected::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: #1877f2;
+  z-index: 10;
+  border-radius: 16px 16px 0 0;
+}
+
+/* Card Header */
+.assignment-card-header {
+  background: linear-gradient(135deg, #e8f4fd 0%, #d4e9f7 100%);
+  padding: 24px;
+  text-align: center;
+  border-bottom: 1px solid #e4e6eb;
+}
+
+.assignment-icon-combo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  margin-bottom: 16px;
+  font-size: 32px;
+  color: #1877f2;
+}
+
+.assignment-icon-combo i {
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.1));
+}
+
+.assignment-icon-combo .arrow {
+  font-size: 24px;
+  color: #65676b;
+}
+
+.assignment-card-title {
+  font-size: 16px;
+  font-weight: 700;
+  color: #1c1e21;
+  margin: 0 0 6px 0;
+}
+
+.assignment-card-subtitle {
+  font-size: 13px;
+  color: #65676b;
+  font-weight: 500;
+}
+
+/* Card Body */
+.assignment-card-body {
+  padding: 20px;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.assignment-info-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0;
+  gap: 8px;
+}
+
+.assignment-info-label {
+  font-size: 14px;
+  color: #65676b;
+  font-weight: 500;
+  flex-shrink: 0;
+}
+
+.assignment-info-value {
+  font-size: 15px;
+  color: #1c1e21;
+  font-weight: 600;
+  text-align: right;
+  word-break: break-word;
+}
+
+.assignment-info-value.badge-value {
+  padding: 6px 12px;
+  background: #f0f2f5;
+  border-radius: 6px;
+  font-size: 13px;
+}
+
+.assignment-info-value.video-badge {
+  background: #ffe7e7;
+  color: #c92a2a;
+}
+
+.assignment-info-value.image-badge {
+  background: #e7f3ff;
+  color: #1877f2;
+}
+
+.assignment-info-value.text-badge {
+  background: #e7f3e7;
+  color: #2e7d32;
+}
+
+.assignment-info-value.active-status {
+  color: #2e7d32;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.assignment-info-value.inactive-status {
+  color: #e81123;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+/* Preview Section */
+.assignment-preview-section {
+  margin-top: 8px;
+  border-top: 1px solid #e4e6eb;
+  padding-top: 16px;
+}
+
+.preview-toggle-btn {
+  width: 100%;
+  padding: 12px;
+  background: #f0f2f5;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-weight: 600;
+  font-size: 14px;
+  color: #1c1e21;
+}
+
+.preview-toggle-btn:hover {
+  background: #e4e6eb;
+}
+
+.preview-toggle-btn i {
+  color: #1877f2;
+  transition: transform 0.3s ease;
+}
+
+.assignment-card.preview-expanded .preview-toggle-btn i:last-child {
+  transform: rotate(180deg);
+}
+
+/* Preview Container */
+.assignment-preview-container {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.4s ease;
+  margin-top: 0;
+}
+
+.assignment-card.preview-expanded .assignment-preview-container {
+  max-height: 500px; /* Increased from 400px */
+  margin-top: 12px;
+  overflow-y: auto;
+}
+
+.assignment-preview-content {
+  border-radius: 8px;
+  overflow: hidden;
+  background: #f9fafb;
+  border: 1px solid #e4e6eb;
+}
+
+.content-preview {
+  width: 100%;
+  height: 240px;
+  object-fit: cover;
+  display: block;
+}
+
+.text-preview {
+  padding: 20px;
+  font-size: 14px;
+  line-height: 1.6;
+  color: #1c1e21;
+  max-height: 300px; /* Increased from 240px */
+  overflow-y: auto;
+  word-break: break-word;
+}
+
+/* Device Specifications Panel */
+.device-specs-panel {
+  position: fixed;
+  top: 50%;
+  right: -400px;
+  transform: translateY(-50%);
+  width: 360px;
+  background: white;
+  border-radius: 16px 0 0 16px;
+  box-shadow: -4px 0 24px rgba(0, 0, 0, 0.15);
+  transition: right 0.4s ease;
+  z-index: 1000;
+  max-height: 80vh;
+  overflow-y: auto;
+}
+
+.device-specs-panel.visible {
+  right: 0;
+}
+
+.device-specs-header {
+  padding: 24px;
+  border-bottom: 1px solid #e4e6eb;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  position: sticky;
+  top: 0;
+  background: white;
+  z-index: 10;
+}
+
+.device-specs-header h4 {
+  font-size: 18px;
+  font-weight: 700;
+  color: #1c1e21;
+  margin: 0;
+}
+
+.close-specs-btn {
+  background: none;
+  border: none;
+  font-size: 24px;
+  color: #65676b;
+  cursor: pointer;
+  padding: 0;
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  transition: background 0.2s ease;
+}
+
+.close-specs-btn:hover {
+  background: #f0f2f5;
+}
+
+.device-specs-body {
+  padding: 24px;
+}
+
+.spec-item {
+  display: flex;
+  justify-content: space-between;
+  padding: 16px 0;
+  border-bottom: 1px solid #f0f2f5;
+  gap: 12px;
+}
+
+.spec-item:last-child {
+  border-bottom: none;
+}
+
+.spec-label {
+  font-size: 14px;
+  color: #65676b;
+  font-weight: 500;
+}
+
+.spec-value {
+  font-size: 15px;
+  color: #1c1e21;
+  font-weight: 600;
+  text-align: right;
+  word-break: break-all;
+}
+
+/* Alert */
+.alert {
+  padding: 16px 24px;
+  border-radius: 12px;
+  margin: 0 48px 24px 48px;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.alert-danger {
+  background: #ffebee;
+  color: #c62828;
+  border: 1px solid #ef9a9a;
+}
+
+.alert .btn-close {
+  margin-left: auto;
+  opacity: 0.6;
+  background: none;
+  border: none;
+  font-size: 24px;
+  cursor: pointer;
+  padding: 0;
+  color: inherit;
+}
+
+/* Loading Overlay */
+.loading-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(255, 255, 255, 0.95);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 2000;
+  backdrop-filter: blur(4px);
+}
+
+.spinner-border {
+  width: 56px !important;
+  height: 56px !important;
+  border-width: 4px;
+  border-color: #1877f2 !important;
+  border-right-color: transparent !important;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border-width: 0;
+}
+
+/* Animations */
+@keyframes slideInRight {
+  from {
+    opacity: 0;
+    transform: translateX(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.store-card,
+.device-card,
+.assignment-card {
+  animation: slideInRight 0.4s ease forwards;
+}
+
+.store-card:nth-child(1),
+.device-card:nth-child(1),
+.assignment-card:nth-child(1) {
+  animation-delay: 0s;
+}
+
+.store-card:nth-child(2),
+.device-card:nth-child(2),
+.assignment-card:nth-child(2) {
+  animation-delay: 0.05s;
+}
+
+.store-card:nth-child(3),
+.device-card:nth-child(3),
+.assignment-card:nth-child(3) {
+  animation-delay: 0.1s;
+}
+
+.store-card:nth-child(4),
+.device-card:nth-child(4),
+.assignment-card:nth-child(4) {
+  animation-delay: 0.15s;
+}
+
+/* ============================================
+   RESPONSIVE DESIGN - ALL DEVICE SIZES
+   ============================================ */
+
+/* Extra Large Screens (1920px and up) */
+@media (min-width: 1920px) {
+  .setup-header {
+    padding: 40px 64px;
+  }
+
+  .setup-header h1 {
+    font-size: 36px;
+    margin-bottom: 40px;
+  }
+
+  .step-number {
+    width: 56px;
+    height: 56px;
+    font-size: 20px;
+  }
+
+  .step::after {
+    width: 140px;
+    top: 28px;
+  }
+
+  .setup-content h3 {
+    margin-left: 64px;
+    font-size: 28px;
+    margin-bottom: 32px;
+  }
+
+  .navigation-buttons {
+    margin: 0 64px 32px 64px;
+  }
+
+  .scroll-container {
+    padding: 0 64px;
+    min-height: 350px;
+    margin-bottom: 50px;
+  }
+
+  .store-card,
+  .device-card {
+    min-width: 320px;
+    max-width: 320px;
+    padding: 28px;
+  }
+
+  .assignment-card {
+    min-width: 400px;
+    max-width: 400px;
+  }
+
+  .alert {
+    margin: 0 64px 32px 64px;
+  }
+}
+
+/* Large Screens (1440px to 1919px) */
+@media (min-width: 1440px) and (max-width: 1919px) {
+  .setup-header {
+    padding: 36px 56px;
+  }
+
+  .setup-content h3 {
+    margin-left: 56px;
+  }
+
+  .navigation-buttons {
+    margin: 0 56px 28px 56px;
+  }
+
+  .scroll-container {
+    padding: 0 56px;
+  }
+
+  .alert {
+    margin: 0 56px 28px 56px;
+  }
+}
+
+/* Desktop (1024px to 1439px) */
+@media (min-width: 1024px) and (max-width: 1439px) {
+  .setup-header {
+    padding: 32px 40px;
+  }
+
+  .setup-content h3 {
+    margin-left: 40px;
+  }
+
+  .navigation-buttons {
+    margin: 0 40px 24px 40px;
+  }
+
+  .scroll-container {
+    padding: 0 40px;
+  }
+
+  .alert {
+    margin: 0 40px 24px 40px;
+  }
+}
+
+/* Tablet Landscape (768px to 1023px) */
+@media (min-width: 768px) and (max-width: 1023px) {
+  .setup-header {
+    padding: 28px 32px;
+  }
+
+  .setup-header h1 {
+    font-size: 28px;
+    margin-bottom: 28px;
+  }
+
+  .step-number {
+    width: 44px;
+    height: 44px;
+    font-size: 16px;
+  }
+
+  .step::after {
+    width: 100px;
+    top: 22px;
+  }
+
+  .setup-content h3 {
+    margin-left: 32px;
+    font-size: 22px;
+  }
+
+  .navigation-buttons {
+    margin: 0 32px 20px 32px;
+  }
+
+  .scroll-container {
+    padding: 0 32px;
+    min-height: 280px;
+    margin-bottom: 50px; /* Increased margin */
+  }
+
+  .store-card,
+  .device-card {
+    min-width: 260px;
+    max-width: 260px;
+  }
+
+  .assignment-card {
+    min-width: 340px;
+    max-width: 340px;
+    margin-bottom: 20px;
+  }
+
+  .alert {
+    margin: 0 32px 20px 32px;
+  }
+
+  .scroll-nav {
+    width: 44px;
+    height: 44px;
+  }
+}
+
+/* Tablet Portrait & Mobile Landscape (480px to 767px) */
+@media (min-width: 480px) and (max-width: 767px) {
+  .setup-header {
+    padding: 24px 20px;
+  }
+
+  .setup-header h1 {
+    font-size: 24px;
+    margin-bottom: 24px;
+  }
+
+  .setup-steps {
+    gap: 12px;
+  }
+
+  .step::after {
+    width: 80px;
+    top: 20px;
+  }
+
+  .step-number {
+    width: 40px;
+    height: 40px;
+    font-size: 15px;
+  }
+
+  .step-label {
+    font-size: 12px;
+  }
+
+  .setup-content {
+    padding: 24px 0;
+  }
+
+  .setup-content h3 {
+    margin-left: 20px;
+    font-size: 20px;
+    margin-bottom: 20px;
+  }
+
+  .navigation-buttons {
+    margin: 0 20px 20px 20px;
+  }
+
+  .btn {
+    padding: 8px 16px;
+    font-size: 14px;
+  }
+
+  .scroll-container {
+    padding: 0 20px;
+    min-height: 260px;
+    margin-bottom: 50px; /* Increased margin */
+  }
+
+  .scroll-wrapper {
+    padding: 8px 0 24px 0;
+    overflow-y: visible; /* Ensure vertical overflow is visible */
+  }
+
+  .scroll-nav {
+    width: 40px;
+    height: 40px;
+  }
+
+  .scroll-nav i {
+    font-size: 16px;
+  }
+
+  .store-card,
+  .device-card {
+    min-width: 240px;
+    max-width: 240px;
+    padding: 20px;
+  }
+
+  .store-icon,
+  .device-icon {
+    font-size: 48px;
+  }
+
+  .assignment-card {
+    min-width: 300px;
+    max-width: 300px;
+  }
+
+  .assignment-card-header {
+    padding: 20px;
+  }
+
+  .assignment-icon-combo {
+    font-size: 28px;
+    gap: 12px;
+  }
+
+  .assignment-card-body {
+    padding: 16px;
+  }
+
+  .alert {
+    margin: 0 20px 20px 20px;
+    padding: 14px 20px;
+    font-size: 14px;
+  }
+
+  .device-specs-panel {
+    width: 90%;
+    right: -90%;
+  }
+}
+
+/* Mobile (up to 479px) */
+@media (max-width: 479px) {
+  .setup-header {
+    padding: 20px 16px;
+  }
+
+  .setup-header h1 {
+    font-size: 20px;
+    margin-bottom: 20px;
+  }
+
+  .setup-steps {
+    gap: 8px;
+    flex-wrap: nowrap;
+  }
+
+  .step::after {
+    width: 60px;
+    top: 18px;
+  }
+
+  .step-number {
+    width: 36px;
+    height: 36px;
+    font-size: 14px;
+    border-width: 2px;
+  }
+
+  .step-label {
+    font-size: 11px;
+  }
+
+  .setup-content {
+    padding: 20px 0;
+  }
+
+  .setup-content h3 {
+    margin-left: 16px;
+    margin-right: 16px;
+    font-size: 18px;
+    margin-bottom: 16px;
+  }
+
+  .navigation-buttons {
+    margin: 0 16px 16px 16px;
+    flex-direction: column;
+  }
+
+  .btn {
+    width: 100%;
+    padding: 10px 16px;
+    font-size: 14px;
+    justify-content: center;
+  }
+
+  .scroll-container {
+    padding: 0 16px;
+    min-height: 240px;
+    margin-bottom: 50px; /* Increased margin */
+  }
+
+  .scroll-wrapper {
+    gap: 16px;
+    padding: 8px 0 20px 0;
+    overflow-y: visible; /* Ensure vertical overflow is visible */
+  }
+
+  .scroll-nav {
+    display: none;
+  }
+
+  .store-card,
+  .device-card {
+    min-width: 220px;
+    max-width: 220px;
+    padding: 18px;
+  }
+
+  .store-icon,
+  .device-icon {
+    font-size: 44px;
+    margin-bottom: 12px;
+  }
+
+  .store-card h4,
+  .device-card h5 {
+    font-size: 16px;
+  }
+
+  .store-code,
+  .device-mac {
+    font-size: 12px;
+  }
+
+  .device-info {
+    margin-top: 12px;
+  }
+
+  .device-type,
+  .device-ip {
+    font-size: 12px;
+    padding: 6px 10px;
+  }
+
+  .assignment-card {
+    min-width: 280px;
+    max-width: 280px;
+  }
+
+  .assignment-card-header {
+    padding: 16px;
+  }
+
+  .assignment-icon-combo {
+    font-size: 24px;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+
+  .assignment-card-title {
+    font-size: 15px;
+  }
+
+  .assignment-card-subtitle {
+    font-size: 12px;
+  }
+
+  .assignment-card-body {
+    padding: 14px;
+    gap: 12px;
+  }
+
+  .assignment-info-row {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+  }
+
+  .assignment-info-label {
+    font-size: 13px;
+  }
+
+  .assignment-info-value {
+    font-size: 14px;
+    text-align: left;
+  }
+
+  .preview-toggle-btn {
+    padding: 10px;
+    font-size: 13px;
+  }
+
+  .content-preview {
+    height: 180px;
+  }
+
+  .text-preview {
+    padding: 16px;
+    font-size: 13px;
+    max-height: 180px;
+  }
+
+  .alert {
+    margin: 0 16px 16px 16px;
+    padding: 12px 16px;
+    font-size: 13px;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .alert .btn-close {
+    align-self: flex-end;
+    margin-top: 8px;
+  }
+
+  .device-specs-panel {
+    width: 100%;
+    right: -100%;
+    border-radius: 16px 16px 0 0;
+    top: auto;
+    bottom: -100%;
+    transform: none;
+    max-height: 70vh;
+  }
+
+  .device-specs-panel.visible {
+    right: 0;
+    bottom: 0;
+  }
+
+  .device-specs-header {
+    padding: 20px;
+  }
+
+  .device-specs-header h4 {
+    font-size: 16px;
+  }
+
+  .device-specs-body {
+    padding: 20px;
+  }
+
+  .spec-item {
+    padding: 12px 0;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .spec-label {
+    font-size: 13px;
+  }
+
+  .spec-value {
+    font-size: 14px;
+    text-align: left;
+  }
+
+  .spinner-border {
+    width: 48px !important;
+    height: 48px !important;
+  }
+}
+
+/* Extra Small Mobile (320px and below) */
+@media (max-width: 320px) {
+  .setup-header h1 {
+    font-size: 18px;
+  }
+
+  .step-number {
+    width: 32px;
+    height: 32px;
+    font-size: 12px;
+  }
+
+  .step::after {
+    width: 50px;
+    top: 16px;
+  }
+
+  .store-card,
+  .device-card {
+    min-width: 200px;
+    max-width: 200px;
+  }
+
+  .assignment-card {
+    min-width: 260px;
+    max-width: 260px;
+  }
+}
+
+/* Landscape Orientation Adjustments for Mobile */
+@media (max-height: 500px) and (orientation: landscape) {
+  .setup-header {
+    padding: 16px 24px;
+  }
+
+  .setup-header h1 {
+    font-size: 20px;
+    margin-bottom: 16px;
+  }
+
+  .setup-steps {
+    gap: 8px;
+  }
+
+  .step-number {
+    width: 32px;
+    height: 32px;
+    font-size: 13px;
+  }
+
+  .step-label {
+    font-size: 10px;
+  }
+
+  .step::after {
+    width: 50px;
+    top: 16px;
+  }
+
+  .setup-content {
+    padding: 16px 0;
+  }
+
+  .scroll-container {
+    min-height: 180px;
+  }
+
+  .device-specs-panel {
+    max-height: 90vh;
+  }
+}
+
+/* Print Styles */
+@media print {
+  .setup-container {
+    display: none;
+  }
+}
+
+/* High DPI Screens */
+@media (-webkit-min-device-pixel-ratio: 2), (min-resolution: 192dpi) {
+  .store-icon,
+  .device-icon,
+  .assignment-icon-combo i {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+}
